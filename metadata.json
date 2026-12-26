@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Srabonty",
+  "description": "A romantic interactive birthday surprise for Srabonty, created by Zishan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

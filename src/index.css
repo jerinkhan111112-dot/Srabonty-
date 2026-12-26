@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background-color: #070307;
+    color: #fdf2f4;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-romantic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Velvet obsidian-rose radial background mirroring the romantic video aesthetic */
+.velvet-bg {
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 108%, rgba(159, 18, 57, 0.38) 0%, rgba(88, 12, 39, 0.18) 42%, transparent 72%),
+    radial-gradient(ellipse 60% 45% at 15% 18%, rgba(131, 24, 67, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 22%, rgba(190, 24, 93, 0.14) 0%, transparent 62%),
+    #070307;
+}
+
+@keyframes fallDown {
+  0% {
+    transform: translate3d(0, -14vh, 0) rotate(var(--rot-start, 0deg));
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--item-opacity, 0.92);
+  }
+  88% {
+    opacity: var(--item-opacity, 0.92);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 30px), 114vh, 0) rotate(var(--rot-end, 35deg));
+    opacity: 0;
+  }
+}
+
+@keyframes swayX {
+  0%,
+  100% {
+    transform: translate3d(calc(var(--sway-amp, 18px) * -1), 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway-amp, 18px), 0, 0);
+  }
+}
+
+@keyframes twinkleDot {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.09);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.13);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes shimmerBar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes helloReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.92);
+    filter: blur(8px);
+    letter-spacing: 0.16em;
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0px);
+    letter-spacing: 0.02em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+    letter-spacing: 0.01em;
+  }
+}
+
+@keyframes boxSpawn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.9);
+    filter: blur(4px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.015);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes frameAppear {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.92) rotate(var(--frame-rot-start, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--frame-rot, 0deg));
+  }
+}
+
+@keyframes sparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx), var(--by), 0) scale(1.1);
+  }
+}
+
+@keyframes candleFlame {
+  0%,
+  100% {
+    transform: scale(1) skewX(0deg);
+  }
+  50% {
+    transform: scale(1.12, 0.94) skewX(4deg);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sceneEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes ringCountdown {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 251.327;
+  }
+}
+
+@keyframes dec30Pulse {
+  0% {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes textRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fall {
+  animation: fallDown var(--fall-duration, 12s) linear var(--fall-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sway {
+  animation: swayX var(--sway-duration, 4.5s) ease-in-out var(--fall-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.animate-twinkle {
+  animation: twinkleDot var(--tw-duration, 3.8s) ease-in-out var(--tw-delay, 0s) infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.9s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: gentleFloat 4.2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmerBar 1.8s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 3.2s ease-in-out infinite;
+}
+
+.animate-hello {
+  animation: helloReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-box-spawn {
+  opacity: 0;
+  animation: boxSpawn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-frame-appear {
+  opacity: 0;
+  animation: frameAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-candle {
+  transform-origin: center bottom;
+  animation: candleFlame 0.6s ease-in-out infinite;
+}
+
+.animate-cursor {
+  animation: cursorBlink 0.8s steps(1) infinite;
+}
+
+.animate-scene {
+  animation: sceneEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dec30 {
+  animation: dec30Pulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-text-rise {
+  opacity: 0;
+  animation: textRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stylish romantic rose button */
+.btn-romantic {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 52%, #be123c 100%);
+  box-shadow:
+    0 10px 30px -8px rgba(225, 29, 72, 0.6),
+    0 0 24px -4px rgba(244, 63, 94, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-romantic:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  box-shadow:
+    0 14px 36px -6px rgba(225, 29, 72, 0.75),
+    0 0 32px rgba(251, 113, 133, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.05);
+}
+
+.btn-romantic:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
+}
+
+.btn-romantic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: shimmerBar 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit {
+  animation: slowOrbit 22s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: slowOrbitReverse 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fall,
+  .animate-sway,
+  .animate-twinkle,
+  .animate-heartbeat,
+  .animate-float,
+  .animate-shimmer,
+  .animate-glow-pulse,
+  .animate-candle,
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .btn-romantic::after {
+    animation: none !important;
+  }
+}
